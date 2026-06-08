@@ -14,6 +14,8 @@ public class WagonEnemy : Wagon
 	private Vector3 _spawnPosition;
 	private bool _isAggro;
 
+	public bool IsAggro => _isAggro;
+
 	private void Awake()
 	{
 		_collider = gameObject.AddComponent<SphereCollider>();
@@ -86,7 +88,7 @@ public class WagonEnemy : Wagon
 
 	private void OnTriggerExit(Collider other)
 	{
-		if ( other.TryGetComponent<WagonPlayer>( out var player ) )
+		if ( other.TryGetComponent<WagonPlayer>( out _ ) )
 		{
 			_player = null;
 			_isAggro = false;

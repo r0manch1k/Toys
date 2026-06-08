@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class WagonPlayer : Wagon
@@ -21,16 +21,19 @@ public class WagonPlayer : Wagon
 	private void OnDisable()
 	{
 		_interactAction?.Disable();
+		GameHud.SetAttachPromptVisible( false );
 	}
 
 	private void OnDestroy()
 	{
 		_interactAction.performed -= OnInteract;
+		GameHud.SetAttachPromptVisible( false );
 	}
 
 	public void SetNearbyWagon(WagonModule wagon)
 	{
 		_nearbyWagon = wagon;
+		GameHud.SetAttachPromptVisible( _nearbyWagon != null && !_nearbyWagon.IsAttached );
 
 		Debug.Log( "Nearby wagon set" );
 	}
@@ -38,6 +41,7 @@ public class WagonPlayer : Wagon
 	public void ClearNearbyWagon()
 	{
 		_nearbyWagon = null;
+		GameHud.SetAttachPromptVisible( false );
 
 		Debug.Log( "Nearby wagon cleared" );
 	}
@@ -52,5 +56,6 @@ public class WagonPlayer : Wagon
 
 		_tailWagon = _nearbyWagon;
 		_nearbyWagon = null;
+		GameHud.SetAttachPromptVisible( false );
 	}
 }

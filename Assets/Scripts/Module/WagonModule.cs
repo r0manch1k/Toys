@@ -64,6 +64,9 @@ public class WagonModule : Wagon
 		transform.position = wagon.transform.position - wagon.transform.forward * followDistance;
 		transform.rotation = wagon.transform.rotation;
 
+		if ( IsAttachedToPlayerTrain() )
+			LevelLoader.Instance?.MoveToBootstrap( gameObject );
+
 		Debug.Log( "Wagon module attached" );
 	}
 
@@ -94,5 +97,19 @@ public class WagonModule : Wagon
 		flatDir.y = 0f;
 		if ( flatDir.sqrMagnitude > 0.01f )
 			transform.rotation = Quaternion.LookRotation( flatDir.normalized );
+	}
+
+	private bool IsAttachedToPlayerTrain()
+	{
+		Wagon current = _masterWagon;
+		while ( current != null )
+		{
+			if ( current is WagonPlayer )
+				return true;
+
+			current = current.MasterWagon;
+		}
+
+		return false;
 	}
 }
