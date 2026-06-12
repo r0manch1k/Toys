@@ -100,3 +100,6 @@ InitTestScene*.unity*
 
 .DS_Store
 .vscode
+
+# Vim
+*~
